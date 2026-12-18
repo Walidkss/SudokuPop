@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SudokuPop</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#132238">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- HOME SCREEN -->
+    <section class="screen active" id="screen-home">
+      <header class="topbar">
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">M</div>
+          <div>
+            <p class="small-text">Level 1 Solver</p>
+            <h1>Hi, Player!</h1>
+          </div>
+        </div>
+
+        <div class="stats">
+          <span class="pill">🔥 0</span>
+          <span class="pill">🪙 0</span>
+        </div>
+      </header>
+
+      <main class="page">
+        <article class="card mascot-card">
+          <div class="mascot-row">
+            <img class="mascot" src="images/Walid.png" alt="Walid, the SudokuPop mascot">
+            <div>
+              <h2>Walid says</h2>
+              <p>"Ready to keep your streak glowing? Today's grid is crisp!"</p>
+            </div>
+          </div>
+
+          <button class="primary-button" type="button" data-go="game">
+            ▶ Continue Classic · 48/81
+          </button>
+
+          <div class="xp-row">
+            <span>XP to Level 15</span>
+            <strong>0 / 1,500 XP</strong>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" style="width: 82%"></div>
+          </div>
+        </article>
+
+        <article class="card daily-card">
+          <p class="eyebrow">Daily Challenge</p>
+          <h2>Saturday Medium</h2>
+          <p>+120 XP · 42,810 players · Resets in 08h 14m</p>
+          <button class="primary-button" type="button" data-go="game">
+            📅 Play Daily Puzzle
+          </button>
+        </article>
+
+        <section>
+          <div class="section-title">
+            <h2>Quick Play</h2>
+            <button class="text-button" type="button" data-go="modes">All 8 modes</button>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-go="modes">⏱️<span>Time Attack</span></button>
+            <button class="quick-card" type="button" data-go="modes">🧮<span>Killer</span></button>
+            <button class="quick-card" type="button" data-go="modes">▦<span>Mini 6×6</span></button>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>Daily Missions</h2>
+            <span>1 / 3 done</span>
+          </div>
+
+          <article class="card mission">
+            <div>
+              <h3>Complete 3 Classic puzzles</h3>
+              <p>+75 XP</p>
+            </div>
+            <strong>2/3</strong>
+          </article>
+
+          <article class="card mission">
+            <div>
+              <h3>Win without using Hints</h3>
+              <p>+50 Coins</p>
+            </div>
+            <strong>0/1</strong>
+          </article>
+        </section>
+
+        <section>
+          <h2>Recent Badges</h2>
+          <div class="badge-grid">
+            <article class="card badge">
+              <span>🏆</span>
+              <h3>7-Day Flame</h3>
+              <p>Unlocked Dec 8</p>
+            </article>
+            <article class="card badge">
+              <span>✅</span>
+              <h3>Clean Grid</h3>
+              <p>0 mistakes</p>
+            </article>
+          </div>
+        </section>
+      <div id="ad-home" data-ad-ready="false" style="display:none;text-align:center;margin:16px 0"></div>
+      </main>
+    </section>
+
+    <!-- STEP 3:     <!-- MODES SCREEN -->
+    <section class="screen" id="screen-modes">
+      <header class="topbar">
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">M</div>
+          <div>
+            <p class="small-text">Choose a Grid</p>
+            <h1>Game Modes</h1>
+          </div>
+        </div>
+        <div class="stats">
+          <span class="pill">🔥 0</span>
+          <span class="pill">🪙 0</span>
+        </div>
+      </header>
+
+      <main class="page">
+        <div class="filter-tabs" role="tablist" aria-label="Filter game modes">
+          <button class="filter-tab active" type="button" data-filter="all">All Modes</button>
+          <button class="filter-tab" type="button" data-filter="solo">Solo</button>
+          <button class="filter-tab" type="button" data-filter="pro">Timed &amp; Pro</button>
+        </div>
+
+        <div class="mode-list">
+          <button class="mode-card" type="button" data-mode="classic" data-group="solo">
+            <span class="mode-icon lime">▦</span>
+            <span class="mode-text">
+              <span class="mode-title">Classic Sudoku <small>Easy – Expert</small></span>
+              <span>Timeless 9×9 logic at your own calm pace.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card featured" type="button" data-mode="daily" data-group="solo">
+            <span class="mode-icon lime">📅</span>
+            <span class="mode-text">
+              <span class="mode-title">Daily Challenge <small>Medium</small></span>
+              <span>One shared puzzle worldwide. Earn streak stars.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="time-attack" data-group="pro">
+            <span class="mode-icon gold">⏱️</span>
+            <span class="mode-text">
+              <span class="mode-title">Time Attack <small>3-Min Sprint</small></span>
+              <span>Beat the clock with combo multipliers.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="killer" data-group="pro">
+            <span class="mode-icon soft">🧮</span>
+            <span class="mode-text">
+              <span class="mode-title">Killer Sudoku <small>Hard – Master</small></span>
+              <span>Dotted sum cages blend math with deduction.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="mini" data-group="solo">
+            <span class="mode-icon lime-soft">▦</span>
+            <span class="mode-text">
+              <span class="mode-title">Mini Sudoku <small>6×6 Quick</small></span>
+              <span>Bite-sized grids for coffee breaks.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="diagonal" data-group="pro">
+            <span class="mode-icon pink">✕</span>
+            <span class="mode-text">
+              <span class="mode-title">Diagonal Sudoku <small>Med – Hard</small></span>
+              <span>Both main X-diagonals hold 1–9.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="training" data-group="solo">
+            <span class="mode-icon soft">🎓</span>
+            <span class="mode-text">
+              <span class="mode-title">Training Mode <small>Guided</small></span>
+              <span>Learn X-Wing &amp; naked pairs with Walid.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="multiplayer" data-group="pro">
+            <span class="mode-icon gold">⚔️</span>
+            <span class="mode-text">
+              <span class="mode-title">Multiplayer Duel <small>Live 1v1</small></span>
+              <span>Race a friend on the exact same board.</span>
+            </span>
+            <span class="mode-arrow">›</span>
+          </button>
+        </div>
+      </main>
+    </section><!-- STEP 3: MODES SCREEN GOES HERE -->
+
+    <!-- STEP 4: GAME SCREEN GOES HERE -->    <!-- GAME SCREEN -->
+    <section class="screen" id="screen-game">
+      <header class="game-topbar">
+        <button class="icon-button" type="button" data-go="modes" aria-label="Back to game modes">←</button>
+        <div class="game-title-wrap">
+          <h1 id="game-title">Classic · Medium</h1>
+          <p><span id="timer">00:00</span> · Mistakes <span id="mistakes">0/3</span></p>
+        </div>
+        <button class="icon-button" id="pause-btn" type="button" aria-label="Pause game">⏸</button>
+      </header>
+
+      <main class="page game-page">
+        <div class="hint-bar">
+          <img class="hint-avatar" src="images/Walid.png" alt="">
+          <p id="hint-text">Tap a cell, then tap a number. Walid is watching.</p>
+          <strong id="progress-text">0/81</strong>
+        </div>
+
+        <div class="board" id="board" aria-label="Sudoku board"></div>
+
+        <div class="tools">
+          <button class="tool-button" id="undo-btn" type="button">↩<span>Undo</span></button>
+          <button class="tool-button" id="redo-btn" type="button">↪<span>Redo</span></button>
+          <button class="tool-button" id="erase-btn" type="button">⌫<span>Erase</span></button>
+          <button class="tool-button" id="notes-btn" type="button" aria-pressed="false">✎<span>Notes OFF</span></button>
+          <button class="tool-button" id="hint-btn" type="button">💡<span>Hint</span><small class="tool-badge" id="hint-count">3</small></button>
+        </div>
+
+        <div class="keypad" id="keypad" aria-label="Number keypad">
+          <button type="button" data-number="1">1</button>
+          <button type="button" data-number="2">2</button>
+          <button type="button" data-number="3">3</button>
+          <button type="button" data-number="4">4</button>
+          <button type="button" data-number="5">5</button>
+          <button type="button" data-number="6">6</button>
+          <button type="button" data-number="7">7</button>
+          <button type="button" data-number="8">8</button>
+          <button type="button" data-number="9">9</button>
+        </div>
+
+        <button class="primary-button" id="new-game-btn" type="button">↻ New Puzzle</button>
+      </main>
+    </section>
+
+    <!-- STEP 8: COMPLETION SCREEN GOES HERE -->    <!-- COMPLETION SCREEN -->
+    <section class="screen" id="screen-complete">
+      <main class="page complete-page">
+        <img class="complete-mascot" src="images/Walid.png" alt="Walid celebrating">
+        <p class="eyebrow complete-eyebrow">New Personal Record</p>
+        <h1 class="complete-title">Puzzle Solved!</h1>
+        <p class="complete-subtitle" id="complete-subtitle">Classic Medium · Crisp logic, Player!</p>
+
+        <div class="reward-grid">
+          <article class="card reward-card">
+            <span>⭐</span>
+            <strong id="reward-xp">+150 XP</strong>
+            <p>Experience earned</p>
+          </article>
+          <article class="card reward-card">
+            <span>🪙</span>
+            <strong id="reward-coins">+65 Coins</strong>
+            <p>Coins earned</p>
+          </article>
+        </div>
+
+        <article class="card complete-stats">
+          <div><span>Time</span><strong id="complete-time">00:00</strong></div>
+          <div><span>Accuracy</span><strong id="complete-accuracy">100%</strong></div>
+          <div><span>Mistakes</span><strong id="complete-mistakes">0</strong></div>
+          <div><span>Hints used</span><strong id="complete-hints">0</strong></div>
+        </article>
+
+        <article class="card achievement-card">
+          <span>🏆</span>
+          <div>
+            <h2>Speed Demon</h2>
+            <p>Solve a Medium grid in under 7 minutes.</p>
+          </div>
+        </article>
+
+        <button class="primary-button" id="play-again-btn" type="button">↻ Play Again</button>
+        <button class="secondary-button" id="share-btn" type="button">↗ Share Result</button>
+        <button class="text-button complete-home" type="button" data-go="home">Back to Home</button>
+      </main>
+    </section>
+<!-- RANKS SCREEN -->
+<section class="screen" id="screen-ranks">
+  <header class="topbar"><div><p class="eyebrow">Leaderboard</p><h1>Ranks</h1></div><div class="avatar">W</div></header>
+  <main class="stack">
+    <article class="card rank-card"><span>🥇</span><div><strong>Sofia</strong><p>Level 18 Solver</p></div><b>2,480 XP</b></article>
+    <article class="card rank-card"><span>🥈</span><div><strong>Yacine</strong><p>Level 16 Solver</p></div><b>2,105 XP</b></article>
+    <article class="card rank-card"><span>🥉</span><div><strong>Lina</strong><p>Level 15 Solver</p></div><b>1,860 XP</b></article>
+    <article class="card rank-card rank-you"><span>4</span><div><strong class="profile-name-text">Walid</strong><p>Level 1 Solver · You</p></div><b>0 XP</b></article>
+    <article class="card rank-card"><span>5</span><div><strong>Omar</strong><p>Level 13 Solver</p></div><b>1,090 XP</b></article>
+  </main>
+</section>
+
+<!-- PROFILE SCREEN -->
+<section class="screen" id="screen-profile">
+  <header class="topbar"><div><p class="eyebrow">Your account</p><h1>Profile</h1></div></header>
+  <main class="stack">
+    <article class="card profile-card">
+      <div class="avatar profile-avatar">W</div>
+      <h2 class="profile-name-text">Walid</h2>
+      <p>Level 1 Solver</p>
+      <button class="primary-button" id="edit-profile-btn" type="button">✏️ Edit name</button>
+    </article>
+    <div class="stats-grid">
+      <article class="card stat-card"><span>🔥</span><strong>0</strong><p>Day streak</p></article>
+      <article class="card stat-card"><span>🪙</span><strong>0</strong><p>Coins</p></article>
+      <article class="card stat-card"><span>⭐</span><strong>0</strong><p>Total XP</p></article>
+    </div>
+    <article class="card"><h2>Recent badges</h2><p>🏅 7-Day Flame &nbsp;·&nbsp; 🧩 Clean Grid</p></article>
+  </main>
+</section>
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-button active" type="button" data-go="home">⌂<span>Home</span></button>
+      <button class="nav-button" type="button" data-go="modes">▦<span>Play</span></button>
+      <button class="nav-button" id="daily-nav" type="button" data-go="game">📅<span>Daily</span></button>
+      <button class="nav-button" type="button" data-go="ranks">🏆<span>Ranks</span></button>
+      <button class="nav-button" type="button" data-go="profile">👤<span>Profile</span></button>
+    </nav>
+  </div>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </body>
+</html>

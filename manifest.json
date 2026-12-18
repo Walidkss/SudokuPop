@@ -1,0 +1,14 @@
+{
+  "name": "SudokuPop",
+  "short_name": "SudokuPop",
+  "description": "A cute Sudoku game with Classic, Daily, Time Attack, Killer, Mini, Diagonal, Training and Duel modes.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FCF9F2",
+  "theme_color": "#132238",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
